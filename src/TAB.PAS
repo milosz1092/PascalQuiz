@@ -87,6 +87,14 @@ end;
 
 
 
+PROCEDURE wskazowkaEnter;
+const komunikat = 'Nacisnij ENTER aby kontynuowac.';
+begin
+     SetColor(yellow);
+     SetTextStyle(DefaultFont,HorizDir,2);
+     OutTextXY((GetMaxX+1-TextWidth(komunikat)) div 2,295,komunikat);
+end;
+
 PROCEDURE test;
 begin
      licz:=0; {licznik poprawnych odpowiedz}
@@ -151,7 +159,7 @@ for i:=1 to lp do
              SetTextStyle(3,horizdir,5);
              OutTextXY(100,70,'Bravo!');
              OutTextXY(90,130,'POPRAWNA ODPOWIEDZ :)');
-
+             wskazowkaEnter;
 
              sound(200);
              delay(150);
@@ -196,6 +204,7 @@ for i:=1 to lp do
                      OutTextXY(90,230,new+'...');
                  end;
 
+                wskazowkaEnter;
                 sound(100);
                 delay(1000);
                 nosound;
